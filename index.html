@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>워홀 120일 계산기</title>
+<meta name="claude:search" content="호주 워킹홀리데이 세컨·서드 비자에 필요한 지정 근무(specified work) 일수를 계산하는 무료 한국어 계산기. 근무 기간을 풀타임·파트타임으로 입력하면 88일, 120일, 179일 기준으로 채운 일수와 남은 일수, 2027년 2월 28일 마감까지 남은 날을 보여 준다. 출시 알림 신청 버튼이 있다. 88일 계산기, 세컨비자 계산기.">
+<meta name="description" content="호주 워홀 세컨·서드 비자 지정 근무 일수 계산기. 2027년 3월부터 바뀌는 120일 규정과 2월 28일 마감을 한 번에 확인하세요.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f7f5ef,#10150f);--card:light-dark(#fff,#18201a);--ink:light-dark(#17221a,#e8efe6);--mut:light-dark(#5b665d,#a6b2a6);--line:light-dark(#dfe3d9,#2a352b);--green:light-dark(#1f5e3a,#5cc18a);--deep:#174d2f;--ochre:#d98a1c;--red:light-dark(#b3261e,#ff8a80)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--green)}
+header{background:var(--deep);color:#fff;padding:32px 16px 72px}
+.w{max-width:1040px;margin:0 auto}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.1;margin:0 0 10px;font-weight:800}
+header p{margin:0;color:#cfe6d6;max-width:62ch}
+.badge{display:inline-block;background:var(--ochre);color:#1a1200;font-weight:800;font-size:14px;border-radius:999px;padding:4px 12px;margin-bottom:14px}
+main{padding:0 16px 56px;margin-top:-48px}
+.grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px;align-items:start}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+h2{font-size:21px;margin:0 0 12px}
+label{display:block;font-size:14px;font-weight:600;color:var(--mut);margin:10px 0 4px}
+input,select{width:100%;font:inherit;font-size:16px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);min-height:44px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--ochre);outline-offset:2px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+button{font:inherit;font-weight:700;border:0;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;background:var(--green);color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) button.p{color:#0d1a10}}
+:root[data-theme=dark] button.p{color:#0d1a10}
+button.g{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.seg button{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--green);color:#fff;border-color:var(--green)}
+.hint{font-size:13px;color:var(--mut);margin:6px 0 0}
+.list{margin:14px 0 0;padding:0;list-style:none}
+.list li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;border-top:1px solid var(--line);padding:10px 0}
+.list b{display:block}.list small{color:var(--mut)}
+.list .d{font-weight:800;font-size:18px}
+.list button{padding:6px 10px;min-height:36px;background:transparent;color:var(--red);border:1px solid var(--line)}
+.big{font-size:56px;font-weight:800;line-height:1;margin:4px 0}
+.big span{font-size:20px;color:var(--mut);font-weight:600}
+.meter{height:14px;background:var(--line);border-radius:7px;overflow:hidden;margin:12px 0 4px}
+.meter i{display:block;height:100%;background:var(--green);border-radius:7px;transition:width .3s}
+@media(prefers-reduced-motion:reduce){.meter i{transition:none}}
+.facts{display:grid;gap:8px;margin-top:14px}
+.fact{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:8px;font-size:15px}
+.fact b{text-align:end}
+.warn{background:light-dark(#fff4e0,#2b2112);border:1px solid var(--ochre);border-radius:12px;padding:12px 14px;margin-top:14px;font-size:15px}
+.cta{background:var(--deep);color:#fff;border-radius:16px;padding:22px;margin-top:16px}
+.cta h2{color:#fff}.cta p{color:#cfe6d6;margin:0 0 14px}
+.cta ul{margin:0 0 16px;padding-left:20px;color:#e6f3ea}
+.cta a.btn{display:inline-block;background:var(--ochre);color:#1a1200;font-weight:800;text-decoration:none;border-radius:10px;padding:12px 18px}
+section.info{max-width:1040px;margin:28px auto 0}
+section.info h2{font-size:24px}
+section.info p,section.info li{max-width:72ch}
+footer{max-width:1040px;margin:32px auto 0;font-size:13px;color:var(--mut)}
+</style></head><body>
+<header><div class="w">
+<span class="badge">2027년 3월 1일부터 세컨비자 88일 → 120일</span>
+<h1>워홀 세컨·서드 비자, 며칠 채웠는지 바로 계산</h1>
+<p>근무 기간만 넣으면 지금까지 인정될 일수와 남은 일수, 2월 28일 마감까지 남은 날을 보여 드려요. 입력한 내용은 이 기기에만 저장돼요.</p>
+</div></header>
+<main><div class="w">
+<div class="grid">
+<div class="card">
+<h2>근무 기간 추가</h2>
+<label for="emp">고용주·농장 이름</label>
+<input id="emp" placeholder="예: 번다버그 딸기농장">
+<label>근무 형태</label>
+<div class="seg" role="group" aria-label="근무 형태">
+<button type="button" id="tFull" aria-pressed="true">풀타임</button>
+<button type="button" id="tPart" aria-pressed="false">파트타임·캐주얼</button>
+</div>
+<p class="hint" id="tHint"></p>
+<div class="two">
+<div><label for="start">시작일</label><input id="start" type="date"></div>
+<div><label for="end">종료일</label><input id="end" type="date"></div>
+</div>
+<div id="partBox" hidden>
+<label for="days">실제로 일한 날 수</label>
+<input id="days" type="number" min="0" inputmode="numeric" placeholder="예: 34">
+</div>
+<p class="hint" id="err" style="color:var(--red)"></p>
+<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+<button type="button" class="p" id="add">추가</button>
+<button type="button" class="g" id="clear">전체 지우기</button>
+</div>
+<ul class="list" id="list"></ul>
+<p class="hint" id="sample"></p>
+</div>
+
+<div>
+<div class="card">
+<h2>내 진행 상황</h2>
+<label for="goal">목표 비자</label>
+<select id="goal">
+<option value="2">세컨비자 (2차)</option>
+<option value="3">서드비자 (3차)</option>
+</select>
+<div class="big" id="sum">0<span>일</span></div>
+<div class="meter"><i id="bar" style="width:0"></i></div>
+<div class="hint" id="goalTxt"></div>
+<div class="facts" id="facts"></div>
+<div class="warn" id="warn" hidden></div>
+</div>
+<div class="cta">
+<h2>앱으로 나오면 알려 드릴까요?</h2>
+<p>준비 중인 앱에서는 이런 걸 할 수 있어요.</p>
+<ul>
+<li>급여명세서(payslip) 사진만 찍으면 날짜·시간·고용주 자동 입력</li>
+<li>근무지 우편번호가 지정 지역인지 확인</li>
+<li>비자 신청용 증빙 PDF 한 번에 만들기</li>
+</ul>
+<a class="btn" id="wait" href="#">출시 알림 받기</a>
+<p class="hint" style="color:#cfe6d6;margin-top:10px">이메일만 받고, 출시 알림 외에는 쓰지 않아요.</p>
+</div>
+</div>
+</div>
+
+<section class="info">
+<h2>계산 기준</h2>
+<ul>
+<li><b>세컨비자:</b> 2027년 2월 28일까지 88일을 채우고 그날까지 신청하면 지금 규정대로 바로 신청할 수 있어요. 그 뒤로는 <b>120일</b>이 필요하고, 영국 여권이 아니면 등록 후 초청(invitation)을 받아야 해요. 3월 1일 전에 한 근무도 120일에 포함돼요.</li>
+<li><b>서드비자:</b> 179일(6개월)로 바뀌지 않아요.</li>
+<li><b>풀타임:</b> 업종 기준 풀타임 시간을 일했다면 주말 같은 쉬는 날을 포함해 기간 전체를 달력 날짜로 세요.</li>
+<li><b>파트타임·캐주얼:</b> 실제로 하루를 꽉 채워 일한 날만 세요. 하루를 길게 일해도 하루로 쳐요.</li>
+<li>유급 공휴일과 유급 병가는 근무일로 인정되고, 무급 휴가는 인정되지 않아요.</li>
+<li>근무지 우편번호와 업종이 지정 지역·지정 업종이어야 하고, 호주 법에 맞게 급여를 받아야 해요.</li>
+</ul>
+<p>규정은 이민성(Home Affairs) 발표를 기준으로 정리했어요. 120일 규정은 아직 법 개정이 남아 있어서 바뀔 수 있어요. 신청 전에 <a href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/changes-to-whm-visa-application-rules-subclasses-417-462">이민성 변경 안내</a>와 <a href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-417/specified-work">417 지정 근무 안내</a>를 꼭 확인하세요.</p>
+</section>
+<footer>이 계산기는 참고용이며 이민 자문이 아니에요. 최종 판단은 이민성 기준이나 등록된 이민 대리인(RMA)에게 확인하세요.</footer>
+</div></main>
+
+<script>{
+// Settings: set these after deploying
+const WAITLIST_URL = ''; // e.g. Google Form link
+const CUTOFF = '2027-02-28';
+const KEY = 'whv-entries-v1';
+
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(2, '0');
+const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+const toDay = s => { const [y, m, d] = s.split('-').map(Number); return Date.UTC(y, m - 1, d) / 864e5; };
+const fromDay = n => { const d = new Date(n * 864e5); return `${d.getUTCFullYear()}. ${d.getUTCMonth() + 1}. ${d.getUTCDate()}.`; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+let type = 'full';
+let entries = [];
+try { entries = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch (e) { entries = []; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(entries)); } catch (e) {} };
+
+const counted = e => e.type === 'full' ? toDay(e.end) - toDay(e.start) + 1 : Number(e.days) || 0;
+
+function setType(t) {
+  type = t;
+  $('tFull').setAttribute('aria-pressed', t === 'full');
+  $('tPart').setAttribute('aria-pressed', t === 'part');
+  $('partBox').hidden = t !== 'part';
+  $('tHint').textContent = t === 'full'
+    ? '업종 기준 풀타임으로 일했다면 쉬는 날을 포함해 기간 전체가 인정돼요.'
+    : '하루를 꽉 채워 일한 날만 넣으세요. 하루를 길게 일해도 하루로 쳐요.';
+}
+
+function add() {
+  const e = { emp: $('emp').value.trim() || '이름 없는 근무지', type, start: $('start').value, end: $('end').value, days: $('days').value };
+  let msg = '';
+  if (!e.start || !e.end) msg = '시작일과 종료일을 넣어 주세요.';
+  else if (e.end < e.start) msg = '종료일이 시작일보다 빨라요.';
+  else if (type === 'part') {
+    const span = toDay(e.end) - toDay(e.start) + 1;
+    if (!(Number(e.days) > 0)) msg = '실제로 일한 날 수를 넣어 주세요.';
+    else if (Number(e.days) > span) msg = `기간(${span}일)보다 많은 날을 넣을 수 없어요.`;
+  }
+  $('err').textContent = msg;
+  if (msg) return;
+  entries.push(e);
+  save();
+  $('emp').value = ''; $('days').value = '';
+  render();
+}
+
+function render() {
+  $('list').innerHTML = entries.map((e, i) => `<li><div><b>${esc(e.emp)}</b><small>${e.type === 'full' ? '풀타임' : '파트타임'} · ${esc(e.start)} ~ ${esc(e.end)}</small></div><span class="d">${counted(e)}일</span><button type="button" data-i="${i}" aria-label="삭제">삭제</button></li>`).join('');
+  $('sample').textContent = entries.length ? '' : '아직 입력한 근무가 없어요. 첫 근무 기간을 추가해 보세요.';
+
+  const total = entries.reduce((s, e) => s + counted(e), 0);
+  const goal = $('goal').value;
+  const now = today();
+  const beforeCut = now <= CUTOFF;
+  const target = goal === '3' ? 179 : (beforeCut ? 88 : 120);
+  const left = Math.max(0, target - total);
+  $('sum').innerHTML = `${total}<span>일 / ${target}일</span>`;
+  $('bar').style.width = Math.min(100, total / target * 100) + '%';
+  $('goalTxt').textContent = goal === '3' ? '서드비자는 179일(6개월)이 필요해요.'
+    : beforeCut ? '지금은 88일 기준이에요. 2027년 2월 28일이 지나면 120일이 필요해요.' : '2027년 3월 1일부터 세컨비자는 120일이 필요해요.';
+
+  const lastEnd = entries.reduce((m, e) => e.end > m ? e.end : m, '');
+  const from = Math.max(toDay(now), lastEnd ? toDay(lastEnd) + 1 : 0);
+  const facts = [['남은 일수', left ? `${left}일` : '다 채웠어요']];
+  if (left) facts.push(['오늘부터 풀타임으로 일하면', fromDay(from + left - 1) + ' 완료']);
+  if (goal === '2') {
+    const dleft = toDay(CUTOFF) - toDay(now);
+    if (dleft >= 0) facts.push(['2월 28일 마감까지', `${dleft}일 남음`]);
+    facts.push(['120일 기준 남은 일수', `${Math.max(0, 120 - total)}일`]);
+  }
+  $('facts').innerHTML = facts.map(([a, b]) => `<div class="fact"><span>${a}</span><b>${b}</b></div>`).join('');
+
+  const w = $('warn');
+  if (goal === '2' && beforeCut && left > 0) {
+    const finish = from + left - 1;
+    if (finish > toDay(CUTOFF)) {
+      w.hidden = false;
+      w.textContent = `지금부터 쉬지 않고 풀타임으로 일해도 88일은 ${fromDay(finish)}에 채워져 2월 28일 마감을 넘겨요. 이 경우 120일과 등록·초청 절차를 기준으로 계획하세요.`;
+    } else {
+      w.hidden = false;
+      w.textContent = `2월 28일까지 88일을 채우고 신청까지 마치면 지금 규정으로 바로 신청할 수 있어요. 늦어도 ${fromDay(toDay(CUTOFF) - left + 1)}에는 풀타임 근무를 시작해야 해요.`;
+    }
+  } else w.hidden = true;
+}
+
+$('tFull').addEventListener('click', () => setType('full'));
+$('tPart').addEventListener('click', () => setType('part'));
+$('add').addEventListener('click', add);
+$('clear').addEventListener('click', () => { if (!entries.length) return; entries = []; save(); render(); });
+$('list').addEventListener('click', ev => { const b = ev.target.closest('button[data-i]'); if (!b) return; entries.splice(Number(b.dataset.i), 1); save(); render(); });
+$('goal').addEventListener('change', render);
+const w = $('wait');
+if (WAITLIST_URL) { w.href = WAITLIST_URL; w.target = '_blank'; w.rel = 'noopener'; }
+else w.addEventListener('click', ev => { ev.preventDefault(); w.textContent = '알림 신청 준비 중이에요'; });
+setType('full');
+render();
+}</script>
+</body></html>

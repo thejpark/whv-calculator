@@ -54,7 +54,9 @@ section.info{max-width:1040px;margin:28px auto 0}
 section.info h2{font-size:24px}
 section.info p,section.info li{max-width:72ch}
 footer{max-width:1040px;margin:32px auto 0;font-size:13px;color:var(--mut)}
-</style></head><body>
+</style>
+<script data-goatcounter="https://ozlifenote.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head><body>
 <header><div class="w">
 <span class="badge">2027년 3월 1일부터 세컨비자 88일 → 120일</span>
 <h1>워홀 세컨·서드 비자, 며칠 채웠는지 바로 계산</h1>
@@ -138,6 +140,10 @@ const WAITLIST_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeN6uWW7dwExaiwWQ
 const CUTOFF = '2027-02-28';
 const KEY = 'whv-entries-v1';
 
+// Count each event once per page load (no entered data is sent)
+const sent = new Set();
+const track = name => { if (sent.has(name)) return; sent.add(name); try { window.goatcounter.count({ path: name, event: true }); } catch (e) {} };
+
 const $ = id => document.getElementById(id);
 const pad = n => String(n).padStart(2, '0');
 const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
@@ -176,6 +182,7 @@ function add() {
   if (msg) return;
   entries.push(e);
   save();
+  track('calc-add');
   $('emp').value = ''; $('days').value = '';
   render();
 }
@@ -226,7 +233,7 @@ $('clear').addEventListener('click', () => { if (!entries.length) return; entrie
 $('list').addEventListener('click', ev => { const b = ev.target.closest('button[data-i]'); if (!b) return; entries.splice(Number(b.dataset.i), 1); save(); render(); });
 $('goal').addEventListener('change', render);
 const w = $('wait');
-if (WAITLIST_URL) { w.href = WAITLIST_URL; w.target = '_blank'; w.rel = 'noopener'; }
+if (WAITLIST_URL) { w.href = WAITLIST_URL; w.target = '_blank'; w.rel = 'noopener'; w.addEventListener('click', () => track('waitlist-click')); }
 else w.addEventListener('click', ev => { ev.preventDefault(); w.textContent = '알림 신청 준비 중이에요'; });
 setType('full');
 render();

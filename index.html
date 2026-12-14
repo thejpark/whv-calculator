@@ -45,6 +45,7 @@ button.g{background:transparent;color:var(--ink);border:1px solid var(--line)}
 .facts{display:grid;gap:8px;margin-top:14px}
 .fact{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:8px;font-size:15px}
 .fact b{text-align:end}
+.warn p{margin:0}.warn p+p{margin-top:8px}
 .warn{background:light-dark(#fff4e0,#2b2112);border:1px solid var(--ochre);border-radius:12px;padding:12px 14px;margin-top:14px;font-size:15px}
 .cta{background:var(--deep);color:#fff;border-radius:16px;padding:22px;margin-top:16px}
 .cta h2{color:#fff}.cta p{color:#cfe6d6;margin:0 0 14px}
@@ -80,7 +81,7 @@ footer{max-width:1040px;margin:32px auto 0;font-size:13px;color:var(--mut)}
 </div>
 <div id="partBox" hidden>
 <label for="days">실제로 일한 날 수</label>
-<input id="days" type="number" min="0" inputmode="numeric" placeholder="예: 34">
+<input id="days" type="number" min="1" step="1" inputmode="numeric" placeholder="예: 34">
 </div>
 <p class="hint" id="err" style="color:var(--red)"></p>
 <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
@@ -122,14 +123,16 @@ footer{max-width:1040px;margin:32px auto 0;font-size:13px;color:var(--mut)}
 <section class="info">
 <h2>계산 기준</h2>
 <ul>
-<li><b>세컨비자:</b> 2027년 2월 28일까지 88일을 채우고 그날까지 신청하면 지금 규정대로 바로 신청할 수 있어요. 그 뒤로는 <b>120일</b>이 필요하고, 영국 여권이 아니면 등록 후 초청(invitation)을 받아야 해요. 3월 1일 전에 한 근무도 120일에 포함돼요.</li>
-<li><b>서드비자:</b> 179일(6개월)로 바뀌지 않아요.</li>
+<li><b>세컨비자:</b> 2027년 2월 28일까지 88일을 채우고 그날까지 신청까지 마치면 지금 규정대로 바로 신청할 수 있어요. 그 뒤로는 <b>120일</b>이 필요하고, 영국 여권이 아니면 먼저 등록한 뒤 초청(invitation)을 받아야 해요. 3월 1일 전에 한 근무도 120일에 포함돼요.</li>
+<li><b>등록:</b> 등록은 2026년 12월 1일부터 이미 열려 있고, 일수를 다 채우기 전에도 할 수 있어요. 첫 선정은 2027년 1월 중순 예정이에요. 초청 인원에 한도가 있어서(2026–27년 세컨 45,000명, 서드 25,000명) 등록해도 초청을 못 받을 수 있어요.</li>
+<li><b>서드비자:</b> 필요한 일수는 지금처럼 179일(6개월)이고, 세컨비자를 받은 뒤에 한 근무만 인정돼요. 2027년 3월 1일부터는 서드비자도 (영국 여권이 아니면) 등록한 뒤 초청을 받아야 해요. 지금 규정으로 바로 신청하려면 2월 28일까지 179일을 채우고 신청까지 마쳐야 해요.</li>
 <li><b>풀타임:</b> 업종 기준 풀타임 시간을 일했다면 주말 같은 쉬는 날을 포함해 기간 전체를 달력 날짜로 세요.</li>
-<li><b>파트타임·캐주얼:</b> 실제로 하루를 꽉 채워 일한 날만 세요. 하루를 길게 일해도 하루로 쳐요.</li>
+<li><b>파트타임·캐주얼:</b> 이민성은 '풀타임으로 일했을 때와 같은 양'을 기준으로 봐요(이민성 예시: 4개월 동안 2주에 5일 → 61일 인정). 이 계산기는 실제로 일한 날만 하루씩 세는 보수적인 방식이라, 실제 인정 일수보다 적게 나올 수 있어요. 하루를 길게 일해도 하루로 쳐요.</li>
+<li>같은 날 여러 곳에서 일해도 하루로만 인정돼요. 이 계산기는 겹치는 풀타임 기간을 한 번만 세요.</li>
 <li>유급 공휴일과 유급 병가는 근무일로 인정되고, 무급 휴가는 인정되지 않아요.</li>
 <li>근무지 우편번호와 업종이 지정 지역·지정 업종이어야 하고, 호주 법에 맞게 급여를 받아야 해요.</li>
 </ul>
-<p>규정은 이민성(Home Affairs) 발표를 기준으로 정리했어요. 120일 규정은 아직 법 개정이 남아 있어서 바뀔 수 있어요. 신청 전에 <a href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/changes-to-whm-visa-application-rules-subclasses-417-462">이민성 변경 안내</a>와 <a href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-417/specified-work">417 지정 근무 안내</a>를 꼭 확인하세요.</p>
+<p>한국 여권 소지자가 받는 417 비자 기준이에요. 120일 규정과 등록·초청 절차는 2026년 11월 말 개정 이민 규정(F2026L01609)으로 이미 확정됐어요. 세부 운영은 바뀔 수 있으니 신청 전에 <a href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/changes-to-whm-visa-application-rules-subclasses-417-462">이민성 변경 안내</a>, <a href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/changes-to-whm-visa-application-rules-subclasses-417-462/faqs-applicants">신청자 FAQ</a>, <a href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/work-holiday-417/specified-work">417 지정 근무 안내</a>를 꼭 확인하세요.</p>
 </section>
 <footer>이 계산기는 참고용이며 이민 자문이 아니에요. 최종 판단은 이민성 기준이나 등록된 이민 대리인(RMA)에게 확인하세요.</footer>
 </div></main>
@@ -139,10 +142,11 @@ footer{max-width:1040px;margin:32px auto 0;font-size:13px;color:var(--mut)}
 const WAITLIST_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSeN6uWW7dwExaiwWQp-ZPkxDzY4SXl1BFn1rDgCnqfbz1r4TQ/viewform';
 const CUTOFF = '2027-02-28';
 const KEY = 'whv-entries-v1';
+const GOAL_KEY = 'whv-goal-v1';
 
 // Count each event once per page load (no entered data is sent)
 const sent = new Set();
-const track = name => { if (sent.has(name)) return; sent.add(name); try { window.goatcounter.count({ path: name, event: true }); } catch (e) {} };
+const track = name => { if (sent.has(name) || !(window.goatcounter && window.goatcounter.count)) return; try { window.goatcounter.count({ path: name, event: true }); sent.add(name); } catch (e) {} };
 
 const $ = id => document.getElementById(id);
 const pad = n => String(n).padStart(2, '0');
@@ -158,6 +162,27 @@ const save = () => { try { localStorage.setItem(KEY, JSON.stringify(entries)); }
 
 const counted = e => e.type === 'full' ? toDay(e.end) - toDay(e.start) + 1 : Number(e.days) || 0;
 
+// Count work up to day `until`, each calendar day once even with several employers.
+function tally(until) {
+  const days = new Set();
+  let part = 0, partCut = false;
+  for (const e of entries) {
+    const s = toDay(e.start), t = toDay(e.end);
+    if (e.type === 'full') { for (let d = s; d <= Math.min(t, until); d++) days.add(d); }
+    else if (s <= until) { part += Number(e.days) || 0; if (t > until) partCut = true; }
+  }
+  const spans = entries.filter(e => e.type === 'full' && toDay(e.start) <= until)
+    .reduce((n, e) => n + Math.min(toDay(e.end), until) - toDay(e.start) + 1, 0);
+  const partOverlap = entries.some((a, i) => a.type === 'part' && entries.some((b, j) => i !== j && a.start <= b.end && b.start <= a.end));
+  return { total: days.size + part, days, fullOverlap: spans > days.size, partOverlap, partCut };
+}
+
+// First day on which `left` more full-time days are done, starting at `from` and skipping days already entered.
+function finishDay(from, left, busy) {
+  let d = from, n = 0;
+  for (;;) { if (!busy.has(d) && ++n >= left) return d; d++; }
+}
+
 function setType(t) {
   type = t;
   $('tFull').setAttribute('aria-pressed', t === 'full');
@@ -165,7 +190,7 @@ function setType(t) {
   $('partBox').hidden = t !== 'part';
   $('tHint').textContent = t === 'full'
     ? '업종 기준 풀타임으로 일했다면 쉬는 날을 포함해 기간 전체가 인정돼요.'
-    : '하루를 꽉 채워 일한 날만 넣으세요. 하루를 길게 일해도 하루로 쳐요.';
+    : '실제로 일한 날 수를 넣으세요. 이 계산기는 일한 날만 세는 보수적인 방식이라 실제 인정 일수보다 적게 나올 수 있어요.';
 }
 
 function add() {
@@ -175,7 +200,7 @@ function add() {
   else if (e.end < e.start) msg = '종료일이 시작일보다 빨라요.';
   else if (type === 'part') {
     const span = toDay(e.end) - toDay(e.start) + 1;
-    if (!(Number(e.days) > 0)) msg = '실제로 일한 날 수를 넣어 주세요.';
+    if (!Number.isInteger(Number(e.days)) || Number(e.days) <= 0) msg = '일한 날 수는 1 이상의 정수로 넣어 주세요.';
     else if (Number(e.days) > span) msg = `기간(${span}일)보다 많은 날을 넣을 수 없어요.`;
   }
   $('err').textContent = msg;
@@ -191,39 +216,55 @@ function render() {
   $('list').innerHTML = entries.map((e, i) => `<li><div><b>${esc(e.emp)}</b><small>${e.type === 'full' ? '풀타임' : '파트타임'} · ${esc(e.start)} ~ ${esc(e.end)}</small></div><span class="d">${counted(e)}일</span><button type="button" data-i="${i}" aria-label="삭제">삭제</button></li>`).join('');
   $('sample').textContent = entries.length ? '' : '아직 입력한 근무가 없어요. 첫 근무 기간을 추가해 보세요.';
 
-  const total = entries.reduce((s, e) => s + counted(e), 0);
   const goal = $('goal').value;
-  const now = today();
-  const beforeCut = now <= CUTOFF;
-  const target = goal === '3' ? 179 : (beforeCut ? 88 : 120);
+  const second = goal === '2';
+  const T = toDay(today()), C = toDay(CUTOFF);
+  const beforeCut = T <= C;
+  const all = tally(Infinity);
+  const cut = tally(C);
+  // Before the cutoff, the 88-day rule only counts work done by 28 Feb.
+  const cur = second && beforeCut ? cut : all;
+  const total = cur.total;
+  const target = second ? (beforeCut ? 88 : 120) : 179;
+  const label = `${target}일`;
   const left = Math.max(0, target - total);
   $('sum').innerHTML = `${total}<span>일 / ${target}일</span>`;
   $('bar').style.width = Math.min(100, total / target * 100) + '%';
-  $('goalTxt').textContent = goal === '3' ? '서드비자는 179일(6개월)이 필요해요.'
-    : beforeCut ? '지금은 88일 기준이에요. 2027년 2월 28일이 지나면 120일이 필요해요.' : '2027년 3월 1일부터 세컨비자는 120일이 필요해요.';
+  $('goalTxt').textContent = !second ? '서드비자는 세컨비자를 받은 뒤에 한 근무로 179일(6개월)이 필요해요. 세컨비자 기간의 근무만 넣으세요.'
+    : beforeCut ? '지금은 88일 기준이에요. 2027년 2월 28일까지 한 근무만 세요. 그 뒤에는 120일이 필요해요.' : '2027년 3월 1일부터 세컨비자는 120일이 필요해요.';
 
-  const lastEnd = entries.reduce((m, e) => e.end > m ? e.end : m, '');
-  const from = Math.max(toDay(now), lastEnd ? toDay(lastEnd) + 1 : 0);
+  const finish = left ? finishDay(T, left, all.days) : null;
+  // Under the 88-day rule, days after 28 Feb don't count, so a finish date after it doesn't exist.
+  const missed88 = second && beforeCut && finish !== null && finish > C;
+  const left120 = Math.max(0, 120 - all.total);
   const facts = [['남은 일수', left ? `${left}일` : '다 채웠어요']];
-  if (left) facts.push(['오늘부터 풀타임으로 일하면', fromDay(from + left - 1) + ' 완료']);
-  if (goal === '2') {
-    const dleft = toDay(CUTOFF) - toDay(now);
-    if (dleft >= 0) facts.push(['2월 28일 마감까지', `${dleft}일 남음`]);
-    facts.push(['120일 기준 남은 일수', `${Math.max(0, 120 - total)}일`]);
-  }
+  if (left) facts.push(['오늘부터 풀타임으로 일하면', missed88 ? '2월 28일까지 88일 못 채워요' : fromDay(finish) + ' 완료']);
+  if (beforeCut) facts.push(['2월 28일 마감까지', `오늘 포함 ${C - T + 1}일 남음`]);
+  if (second && beforeCut) facts.push(['120일 기준 남은 일수', `${left120}일`]);
+  if (missed88 && left120) facts.push(['120일 기준으로 오늘부터 풀타임으로 일하면', fromDay(finishDay(T, left120, all.days)) + ' 완료']);
   $('facts').innerHTML = facts.map(([a, b]) => `<div class="fact"><span>${a}</span><b>${b}</b></div>`).join('');
 
-  const w = $('warn');
-  if (goal === '2' && beforeCut && left > 0) {
-    const finish = from + left - 1;
-    if (finish > toDay(CUTOFF)) {
-      w.hidden = false;
-      w.textContent = `지금부터 쉬지 않고 풀타임으로 일해도 88일은 ${fromDay(finish)}에 채워져 2월 28일 마감을 넘겨요. 이 경우 120일과 등록·초청 절차를 기준으로 계획하세요.`;
+  const msgs = [];
+  if (beforeCut && left > 0) {
+    if (finish > C) {
+      msgs.push(second
+        ? '지금부터 쉬지 않고 풀타임으로 일해도 2월 28일까지 88일을 채울 수 없어요. 이 경우 120일과 등록·초청 절차를 기준으로 계획하세요. 등록은 2026년 12월 1일부터 이미 열려 있어서 일수를 채우기 전에도 할 수 있어요.'
+        : `지금부터 쉬지 않고 풀타임으로 일해도 179일은 ${fromDay(finish)}에 채워져 2월 28일 마감을 넘겨요. 3월 1일부터는 서드비자도 등록·초청 절차를 거쳐야 해요. 등록은 이미 열려 있어요.`);
     } else {
-      w.hidden = false;
-      w.textContent = `2월 28일까지 88일을 채우고 신청까지 마치면 지금 규정으로 바로 신청할 수 있어요. 늦어도 ${fromDay(toDay(CUTOFF) - left + 1)}에는 풀타임 근무를 시작해야 해요.`;
+      let d = C, n = 0;
+      while (d > T && (all.days.has(d) || ++n < left)) d--;
+      msgs.push(`2월 28일까지 ${label}을 채우고 신청까지 마치면 지금 규정으로 바로 신청할 수 있어요. 늦어도 ${fromDay(d)}에는 풀타임 근무를 시작해야 해요. 신청할 시간과 쉬는 날을 생각하면 더 일찍 시작하는 게 안전해요.`);
     }
-  } else w.hidden = true;
+  } else if (beforeCut && total > 0) {
+    msgs.push(`${label}을 채웠어요. 2월 28일까지 신청까지 마쳐야 지금 규정이 적용돼요.`);
+  }
+  if (second && beforeCut && all.total > cut.total) msgs.push(`2월 28일 이후 근무 ${all.total - cut.total}일은 88일 계산에서 뺐어요. 120일 기준에는 들어가요.`);
+  if (second && beforeCut && cut.partCut) msgs.push('2월 28일 이후까지 이어지는 파트타임 기간이 있어요. 2월 28일 이후 근무는 88일에 들어가지 않으니, 기간을 2월 28일 기준으로 나눠서 넣어 주세요.');
+  if (all.fullOverlap) msgs.push('겹치는 풀타임 기간이 있어요. 같은 날은 고용주가 여럿이어도 하루로만 인정돼서 한 번만 셌어요.');
+  if (all.partOverlap) msgs.push('다른 근무와 겹치는 파트타임 기간이 있어요. 같은 날은 하루로만 인정되니, 같은 날을 두 번 넣지 않았는지 확인해 주세요.');
+  const w = $('warn');
+  w.hidden = !msgs.length;
+  w.innerHTML = msgs.map(m => `<p>${m}</p>`).join('');
 }
 
 $('tFull').addEventListener('click', () => setType('full'));
@@ -231,7 +272,8 @@ $('tPart').addEventListener('click', () => setType('part'));
 $('add').addEventListener('click', add);
 $('clear').addEventListener('click', () => { if (!entries.length) return; entries = []; save(); render(); });
 $('list').addEventListener('click', ev => { const b = ev.target.closest('button[data-i]'); if (!b) return; entries.splice(Number(b.dataset.i), 1); save(); render(); });
-$('goal').addEventListener('change', render);
+try { const g = localStorage.getItem(GOAL_KEY); if (g === '2' || g === '3') $('goal').value = g; } catch (e) {}
+$('goal').addEventListener('change', () => { try { localStorage.setItem(GOAL_KEY, $('goal').value); } catch (e) {} render(); });
 const w = $('wait');
 if (WAITLIST_URL) { w.href = WAITLIST_URL; w.target = '_blank'; w.rel = 'noopener'; w.addEventListener('click', () => track('waitlist-click')); }
 else w.addEventListener('click', ev => { ev.preventDefault(); w.textContent = '알림 신청 준비 중이에요'; });
